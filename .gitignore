@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+.vscode/
+.venv/
+data/knowledge.db
+*.db-journal
+*.db-shm
+*.db-wal

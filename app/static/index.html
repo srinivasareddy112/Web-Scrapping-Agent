@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081120">
+  <title>Research Desk</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Research Desk home"><span class="brand-mark">R</span><span>Research<span class="brand-muted">Desk</span></span></a>
+      <div class="connection"><span class="status-dot"></span><span id="health-label">Checking status</span></div>
+    </header>
+
+    <section class="intro">
+      <div>
+        <p class="kicker">SOURCE-GROUNDED RESEARCH</p>
+        <h1>Find the signal.<br><em>Keep the evidence.</em></h1>
+        <p class="intro-copy">Bring in public web pages, then ask focused questions against your own private research collection.</p>
+      </div>
+      <div class="stats-card"><span class="stats-label">Knowledge base</span><strong id="document-count">—</strong><span id="stats-copy">sources ready for research</span></div>
+    </section>
+
+    <section class="workspace" aria-label="Research workspace">
+      <aside class="source-panel panel">
+        <div class="panel-heading"><div><p class="eyebrow">LIBRARY</p><h2>Saved sources</h2></div><button id="refresh-button" class="icon-button" title="Refresh sources" aria-label="Refresh sources">↻</button></div>
+        <div id="documents-list" class="source-list" aria-live="polite"><p class="empty-state">Loading your library…</p></div>
+        <button id="reset-button" class="text-button" type="button">Clear all sources</button>
+      </aside>
+
+      <div class="research-column">
+        <section class="panel ingest-panel">
+          <div class="step-number">01</div>
+          <div class="form-content"><p class="eyebrow">ADD CONTEXT</p><h2>Ingest a public page</h2><p>Only public HTML pages are accepted. Private network addresses are blocked.</p>
+            <form id="ingest-form"><label class="sr-only" for="url">Public page URL</label><div class="input-row"><input id="url" type="url" inputmode="url" placeholder="https://example.com/article" required><button type="submit">Add source <span>→</span></button></div></form>
+            <p id="ingest-result" class="form-message" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section class="panel question-panel">
+          <div class="question-header"><div><div class="step-number">02</div><p class="eyebrow">ASK THE COLLECTION</p><h2>What do you want to know?</h2></div><span class="mode-badge">Grounded answers</span></div>
+          <form id="research-form"><label class="sr-only" for="topic">Research question</label><textarea id="topic" rows="3" placeholder="Compare the key arguments made in these sources…" required></textarea><div class="question-footer"><label class="mode-picker">Mode <select id="research-mode"><option value="quick">Quick answer</option><option value="verified">Verified answer</option><option value="compare">Compare sources</option><option value="contradictions">Find contradictions</option><option value="report">Research report</option><option value="deep">Deep research</option></select></label><button type="submit">Research <span>✦</span></button></div></form>
+        </section>
+
+    <section id="answer-card" class="answer-card" hidden aria-live="polite"><div class="answer-label"><span>✦</span> RESEARCH RESPONSE</div><div id="research-result" class="answer-content"></div><div id="research-meta" class="research-meta"></div></section>
+      </div>
+    </section>
+
+    <section class="workflow"><p class="eyebrow">HOW IT WORKS</p><div id="agents-list" class="agent-grid"></div></section>
+  </main>
+  <dialog id="confirm-dialog"><form method="dialog"><h2>Clear every source?</h2><p>This removes your local research collection. This action cannot be undone.</p><div><button value="cancel" class="dialog-cancel">Cancel</button><button id="confirm-reset" value="default" class="dialog-danger">Clear library</button></div></form></dialog>
+  <script src="/static/app.js"></script>
+</body>
+</html>
